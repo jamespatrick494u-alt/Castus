@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Castus Health Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f6f8fb;color:#111}
+header{background:#0b3d2e;color:#fff;padding:16px}header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.9}
+nav{display:flex;gap:8px;padding:12px;background:#fff;position:sticky;top:0;overflow:auto}
+nav button{border:1px solid #0b3d2e;background:#fff;color:#0b3d2e;padding:10px 14px;border-radius:999px;font-weight:700;white-space:nowrap;cursor:pointer}
+nav button.active,nav button:hover{background:#0b3d2e;color:#fff}
+.wrap{padding:16px;max-width:900px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.badge{display:inline-block;background:#e6f4ea;color:#0b6b3a;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+h2{margin:0 0 8px}input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.btn{background:#f5b301;border:0;padding:12px 16px;border-radius:10px;font-weight:800;width:100%;cursor:pointer}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.doc{display:flex;gap:12px;align-items:center}.avatar{width:56px;height:56px;border-radius:50%;background:#0b3d2e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+.small{color:#666;font-size:13px}.hidden{display:none}
+</style>
+</head>
+<body>
+<header><h1>CASTUS HEALTH HUB</h1><p>Hire verified doctors, nurses, physios, trainers & lab techs. Paid with Pi. KYC verified only.</p></header>
+<nav>
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('hire',this)">Hire</button>
+<button onclick="show('task',this)">Create Task</button>
+<button onclick="show('finance',this)">Finance</button>
+<button onclick="show('legal',this)">Legal</button>
+</nav>
+<div class="wrap">
+
+<div id="home">
+<div class="card"><span class="badge">FEATURED • KYC VERIFIED</span><h2>Dr. Maria Chen</h2><p>General Practitioner • 12 yrs • Lagos / Remote</p><p>⭐ 4.9 (214 reviews) • ₦ / Pi accepted • Available today</p><button class="btn" onclick="show('hire',document.querySelectorAll('nav button')[1])">Hire Dr. Chen →</button></div>
+<div class="card"><h2>How Castus Works</h2><p>1. Post a task & lock Pi in escrow<br>2. Verified pro accepts<br>3. Work done → you confirm → Pi released</p></div>
+<div class="row"><div class="card"><h2>1,240+</h2><p class="small">Verified Pros</p></div><div class="card"><h2>8,900+</h2><p class="small">Jobs Done</p></div><div class="card"><h2>100%</h2><p class="small">Escrow Protected</p></div></div>
+</div>
+
+<div id="hire" class="hidden">
+<div class="card"><h2>Find a Pro</h2><select><option>Doctor</option><option>Nurse</option><option>Physiotherapist</option><option>Gym Trainer</option><option>Lab Tech</option></select><input placeholder="Location e.g. Abuja"></div>
+<div class="card doc"><div class="avatar">MC</div><div><b>Dr. Maria Chen</b><br><span class="small">Doctor • 4.9 ⭐ • ₦25,000 / visit • Pi accepted</span></div></div>
+<div class="card doc"><div class="avatar">AO</div><div><b>Amaka Okafor, RN</b><br><span class="small">Nurse • 4.8 ⭐ • Home care • Abuja</span></div></div>
+<div class="card doc"><div class="avatar">TA</div><div><b>Tunde Adeyemi</b><br><span class="small">Physio • 4.9 ⭐ • Sports injury</span></div></div>
+</div>
+
+<div id="task" class="hidden">
+<div class="card"><h2>Create Task</h2><input placeholder="What do you need? e.g. Home nurse for 3 days"><select><option>Doctor</option><option>Nurse</option><option>Physio</option><option>Trainer</option><option>Lab Tech</option></select><input placeholder="Budget in Pi e.g. 10 Pi"><textarea placeholder="Describe symptoms / task"></textarea><button class="btn" onclick="alert('Task created! Pi will be locked in escrow when a pro accepts.')">Post Task & Lock Pi in Escrow</button></div>
+</div>
+
+<div id="finance" class="hidden">
+<div class="card"><h2>Finance / Escrow</h2><p>Wallet Balance: <b>0 Pi</b></p><p>In Escrow: <b>0 Pi</b></p><p class="small">Pi is locked until you confirm work is done. No confirmation = no release.</p><button class="btn">Connect Pi Wallet (Pi Browser)</button></div>
+</div>
+
+<div id="legal" class="hidden">
+<div class="card"><h2>Legal & Safety</h2><p>• All pros must pass KYC<br>• Escrow protects both sides<br>• No medical advice without licensed pro<br>• Report abuse via support@castus.health</p></div>
+</div>
+
+</div>
+<script>
+function show(id,btn){document.querySelectorAll('.wrap > div').forEach(d=>d.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
+</script>
+</body>
+</html>
